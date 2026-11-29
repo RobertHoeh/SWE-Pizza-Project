@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Text;
+using Unity.VisualScripting;
 using Unity.VisualScripting.AssemblyQualifiedNameParser;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -22,6 +23,9 @@ public class Backend : MonoBehaviour
         BackendURL = backendURL;
 
         EmployeeAPI.sectionURL = $"{backendURL}/employee";
+        CustomerAPI.sectionURL = $"{backendURL}/customer";
+        OrderAPI.sectionURL = $"{backendURL}/order";
+        AccountAPI.sectionURL = backendURL;
     }
 
     public static IEnumerator Get<TRes>(string url, Action<TRes> onDone, Action<string> onError = null)
@@ -119,4 +123,55 @@ public static class EmployeeAPI
 
     public static IEnumerator Delete(int EmployeeID, Action<string> onDone, Action<string> onError = null) =>
         Backend.Delete($"{sectionURL}/{EmployeeID}", onDone, onError);
+
+    public static IEnumerator GetAll(Action<AllEmployees> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/all", onDone, onError);
+}
+
+public static class CustomerAPI
+{
+    public static string sectionURL;
+
+    public static IEnumerator GetName(string name, Action<CustomerRecord> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/{name}", onDone, onError);
+
+    public static IEnumerator GetID(int CustomerID, Action<CustomerRecord> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/{CustomerID}", onDone, onError);
+
+    public static IEnumerator Post(CustomerRecord data, Action<CustomerRecord> onDone, Action<string> onError = null) =>
+        Backend.Post($"{sectionURL}", data, onDone, onError);
+
+    public static IEnumerator Put(int CustomerID, CustomerRecord data, Action<CustomerRecord> onDone, Action<string> onError = null) =>
+        Backend.Put($"{sectionURL}/{CustomerID}", data, onDone, onError);
+}
+
+public static class OrderAPI
+{
+    public static string sectionURL;
+
+    public static IEnumerator Get(int OrderID, Action<OrderRecord> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/{OrderID}", onDone, onError);
+
+    public static IEnumerator GetAllToday(Action<OrderRecord> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/alltoday", onDone, onError);
+
+    public static IEnumerator Post(OrderRecord data, Action<OrderRecord> onDone, Action<string> onError = null) =>
+        Backend.Post($"{sectionURL}", data, onDone, onError);
+
+    public static IEnumerator Put(int OrderID, OrderRecord data, Action<OrderRecord> onDone, Action<string> onError = null) =>
+        Backend.Put($"{sectionURL}/{OrderID}", data, onDone, onError);
+}
+
+public static class AccountAPI
+{
+    public static string sectionURL;
+
+    public static IEnumerator Login(LoginInfo data, Action<string> onDone, Action<string> onError = null) =>
+        Backend.Post($"{sectionURL}/login", data, onDone, onError);
+
+    public static IEnumerator Signup(SignupInfo data, Action<string> onDone, Action<string> onError = null) =>
+        Backend.Post($"{sectionURL}/signup", data, onDone, onError);
+
+    public static IEnumerator ValidateCode(ValidateInfo data, Action<string> onDone, Action<string> onError = null) =>
+        Backend.Post($"{sectionURL}/signup", data, onDone, onError);
 }

@@ -39,7 +39,7 @@ public class AddressInfoRecord
 }
 
 [Serializable]
-public class Order
+public class OrderRecord
 {
     public int ID;
     public string OrderDate;
@@ -48,4 +48,29 @@ public class Order
     public float TotalPrice;
     public int UserID;
     public string PaymentID;
+}
+
+// Used exclusively for the GetAll route for employees
+[Serializable]
+public class AllEmployees
+{
+    public EmployeeRecord[] Employees;
+}
+
+[Serializable]
+public class LoginInfo
+{
+    public string Username;
+    public string Password;
+}
+
+public class SignupInfo
+{
+    public string SignupCode;
+    public EmployeeRecord Employee;
+}
+
+public class ValidateInfo
+{
+    public string SingupCode;
 }

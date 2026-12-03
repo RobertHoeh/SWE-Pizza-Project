@@ -582,24 +582,32 @@ PanelRendererRootElement {
     justify-content: center;
 }
 
+/* Selected radio button: a purple dot centred in the circle, smaller than it. */
 .choice .unity-radio-button__checkmark {
     background-image: none;
     background-color: rgba(0, 0, 0, 0);
-    border-radius: 3px;
-    width: 6px;
-    height: 6px;
+    border-radius: 4px;
+    width: 8px;
+    height: 8px;
 }
 
 .choice:checked .unity-radio-button__checkmark,
 .choice .unity-radio-button__input:checked .unity-radio-button__checkmark {
-    background-color: var(--c-black);
+    background-color: var(--c-purple);
 }
 
-/* Pink filled check box (receipt delivery method) */
-.choice--pink:checked .unity-toggle__checkmark,
-.choice--pink .unity-toggle__input:checked .unity-toggle__checkmark {
+/* Ticked check box: a purple square centred in the box, smaller than it.
+   The box has no inner element to colour, so CheckFill.png (a white square
+   with a clear 2px edge) is stretched over the inside of the box and tinted. */
+.choice .unity-toggle__checkmark {
     background-image: none;
-    background-color: var(--c-nav);
+}
+
+.choice:checked .unity-toggle__checkmark,
+.choice .unity-toggle__input:checked .unity-toggle__checkmark {
+    background-image: url("/Assets/Common/CheckFill.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: var(--c-purple);
 }
 
 .choice .unity-label {

@@ -237,11 +237,11 @@
                     <ui:VisualElement name="DeliveryPanel" class="po-panel">
                         <ui:Label text="Receipt Delivery Method" class="po-title po-delivery__title"/>
                         <ui:VisualElement class="po-delivery__options">
-                            <ui:VisualElement class="opt po-delivery__opt"><ui:Toggle name="PhysicalToggle" text="Physical" class="choice choice--pink po-delivery__choice"/></ui:VisualElement>
-                            <ui:VisualElement class="opt po-delivery__opt"><ui:Toggle name="TextToggle" text="Text" class="choice choice--pink po-delivery__choice"/><ui:TextField name="ReceiptPhoneField" placeholder-text="770-362-3213" class="outline-input"/></ui:VisualElement>
-                            <ui:VisualElement class="opt po-delivery__opt"><ui:Toggle name="EmailToggle" text="Email" class="choice choice--pink po-delivery__choice"/><ui:TextField name="ReceiptEmailField" placeholder-text="Email Address" class="outline-input"/></ui:VisualElement>
+                            <ui:VisualElement class="opt po-delivery__opt"><ui:Toggle name="PhysicalToggle" text="Physical" class="choice po-delivery__choice"/></ui:VisualElement>
+                            <ui:VisualElement class="opt po-delivery__opt"><ui:Toggle name="TextToggle" text="Text" class="choice po-delivery__choice"/><ui:TextField name="ReceiptPhoneField" placeholder-text="770-362-3213" class="outline-input"/></ui:VisualElement>
+                            <ui:VisualElement class="opt po-delivery__opt"><ui:Toggle name="EmailToggle" text="Email" class="choice po-delivery__choice"/><ui:TextField name="ReceiptEmailField" placeholder-text="Email Address" class="outline-input"/></ui:VisualElement>
                             <ui:VisualElement class="opt po-delivery__opt po-delivery__opt--delivery">
-                                <ui:Toggle name="DeliveryToggle" text="Delivery (Leave Empty if Customer Pick up)" class="choice choice--pink po-delivery__choice"/>
+                                <ui:Toggle name="DeliveryToggle" text="Delivery (Leave Empty if Customer Pick up)" class="choice po-delivery__choice"/>
                                 <ui:Label text="4$" class="po-delivery__fee"/>
                             </ui:VisualElement>
                         </ui:VisualElement>

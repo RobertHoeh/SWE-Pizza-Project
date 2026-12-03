@@ -139,6 +139,13 @@ PanelRendererRootElement {
 /* Text inputs                                                        */
 /* ------------------------------------------------------------------ */
 
+/* Blinking caret: white on the dark lavender fill. Set on the inner parts too so the
+   text element that draws it picks it up. */
+.input,
+.input * {
+    --unity-cursor-color: var(--c-white);
+}
+
 /* Lavender input used on the purple cards */
 .input {
     margin: 0;
@@ -171,6 +178,13 @@ PanelRendererRootElement {
 }
 
 /* Input that sits inside a white table cell and looks like plain text */
+/* Blinking caret: black on the white table cell. Set on the inner parts too so the
+   text element that draws it picks it up. */
+.cell-input,
+.cell-input * {
+    --unity-cursor-color: var(--c-black);
+}
+
 .cell-input {
     margin: 0;
     flex-grow: 1;
@@ -193,6 +207,13 @@ PanelRendererRootElement {
 }
 
 /* Thin rounded outline input (receipt delivery method) */
+/* Blinking caret: black on the white fill. Set on the inner parts too so the
+   text element that draws it picks it up. */
+.outline-input,
+.outline-input * {
+    --unity-cursor-color: var(--c-black);
+}
+
 .outline-input {
     margin: 0;
     width: 175px;

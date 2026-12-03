@@ -11,3 +11,27 @@
     position: absolute;
     left: 0; right: 0; top: 0; bottom: 0;
 }
+
+/* Mouse cursors. Built games only support image cursors in UI Toolkit (the
+   named ones like "text" only work in the editor), so these point at small
+   images in Assets/Common/Cursors. The numbers are the click point in the image.
+   The "*" parts cover a button's own label / icon children too, since the
+   cursor comes from whichever element is directly under the mouse.
+   "*" alone sets the normal arrow everywhere else; the rules below win over it. */
+* {
+    cursor: url("/Assets/Common/Cursors/Arrow.png") 0 0;
+}
+
+.unity-button,
+.unity-button *,
+.unity-toggle,
+.unity-toggle *,
+.unity-radio-button,
+.unity-radio-button * {
+    cursor: url("/Assets/Common/Cursors/Hand.png") 6 0;
+}
+
+.unity-base-text-field__input,
+.unity-base-text-field__input * {
+    cursor: url("/Assets/Common/Cursors/TextBar.png") 10 9;
+}

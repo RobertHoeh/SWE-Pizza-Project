@@ -1,7 +1,6 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <!--
-        Order dashboard (slides 30 / 77 for employees, 81 / 82 for managers).
-        Employees: hide "ManagementControlsButton" (add the "hidden" class).
+        Order dashboard (slides 30 / 77).
         The rows inside "OrderRows" are sample data matching the mockup; generate them from code.
     -->
     <ui:Template name="NavBar" src="/Assets/NavBar.uxml"/>
@@ -82,19 +81,6 @@
                         <ui:VisualElement class="table__cell order-col-status"><ui:Label text="Delivered" class="table__text"/></ui:VisualElement>
                     </ui:VisualElement>
                 </ui:ScrollView>
-            </ui:VisualElement>
-
-            <!-- Manager only -->
-            <ui:Button name="ManagementControlsButton" class="fab fab--left">
-                <ui:VisualElement class="icon-plus">
-                    <ui:VisualElement class="icon-plus__bar icon-plus__bar--h"/>
-                    <ui:VisualElement class="icon-plus__bar icon-plus__bar--v"/>
-                </ui:VisualElement>
-                <ui:Label text="Management Controls" class="fab__label dashboard__mgmt-label"/>
-            </ui:Button>
-            <ui:VisualElement name="ManagementMenu" class="dashboard__mgmt-menu hidden">
-                <ui:Button name="EmployeesButton" text="Employees" class="menu-item"/>
-                <ui:Button name="MenuItemsButton" text="Menu Items" class="menu-item"/>
             </ui:VisualElement>
 
             <ui:Button name="PlaceOrderButton" class="fab fab--right">

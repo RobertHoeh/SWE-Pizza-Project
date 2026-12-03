@@ -45,14 +45,6 @@
     display: none;
 }
 
-.bold {
-    -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
-}
-
-.grow {
-    flex-grow: 1;
-}
-
 .row {
     flex-direction: row;
 }
@@ -246,7 +238,6 @@ PanelRendererRootElement {
 .btn--md { height: 47px; width: 204px; font-size: 22px; border-radius: 24px; }
 .btn--sm { height: 40px; width: 224px; font-size: 20px; border-radius: 20px; }
 .btn--xs { height: 37px; font-size: 18px; border-radius: 19px; }
-.btn--tiny { height: 24px; font-size: 13px; padding: 0 10px; border-radius: 12px; }
 
 .btn--green,
 .btn--green:hover,
@@ -273,15 +264,6 @@ PanelRendererRootElement {
 }
 .btn--lavender:active {
     background-color: var(--c-purple);
-}
-
-.btn--red,
-.btn--red:hover,
-.btn--red:focus {
-    background-color: var(--c-red);
-}
-.btn--red:active {
-    background-color: #CC0000;
 }
 
 /* Text-only link (e.g. "Forgot password?") */
@@ -319,7 +301,7 @@ PanelRendererRootElement {
 /* Icons built from plain elements                                    */
 /* ------------------------------------------------------------------ */
 
-/* White "+" (used in Place Order / New Item / Management Controls) */
+/* White "+" (used on the Place Order button) */
 .icon-plus {
     width: 60px;
     height: 60px;
@@ -364,27 +346,6 @@ PanelRendererRootElement {
 .icon-x__bar--a { rotate: 45deg; }
 .icon-x__bar--b { rotate: -45deg; }
 
-/* Vertical "more" dots (table action cells) */
-.dots,
-.dots:hover,
-.dots:focus {
-    margin: 0;
-    padding: 0;
-    width: 30px;
-    height: 40px;
-    border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
-    align-items: center;
-    justify-content: center;
-}
-.dots__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 4px;
-    background-color: var(--c-black);
-    margin: 1.5px 0;
-}
-
 /* Check mark (L-shape rotated) */
 .icon-check {
     width: 13px;
@@ -417,7 +378,6 @@ PanelRendererRootElement {
     background-color: var(--c-purple-dark);
 }
 .fab--right { right: 18px; }
-.fab--left { left: 23px; }
 
 .fab__label {
     color: var(--c-white);
@@ -427,35 +387,12 @@ PanelRendererRootElement {
 }
 
 /* ------------------------------------------------------------------ */
-/* Data tables (orders / employees / menu)                            */
+/* Data table (order dashboard)                                      */
 /* ------------------------------------------------------------------ */
 .table {
     margin: 13px 0 0 12px;
     flex-grow: 1;
     flex-shrink: 1;
-}
-
-.table__top {
-    background-color: var(--c-purple);
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    height: 75px;
-    margin-right: 15px;
-    flex-direction: row;
-    align-items: center;
-    padding: 0 30px;
-}
-
-.table__title {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    color: var(--c-white);
-    font-size: 25px;
-    -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
-    -unity-text-align: middle-center;
 }
 
 .table__header {
@@ -500,12 +437,6 @@ PanelRendererRootElement {
     padding: 12px 8px 12px 10px;
 }
 
-.table__cell--center {
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-}
-
 .table__text {
     font-size: 18px;
     -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
@@ -518,30 +449,6 @@ PanelRendererRootElement {
     -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
     color: var(--c-black);
     padding-left: 30px;
-}
-
-/* Small lavender popup shown next to a row's "more" dots */
-.row-menu {
-    position: absolute;
-    width: 118px;
-    background-color: var(--c-lavender);
-    border-radius: 10px;
-    padding: 4px 2px;
-}
-.row-menu__item,
-.row-menu__item:hover,
-.row-menu__item:focus {
-    margin: 0;
-    padding: 2px 4px;
-    border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
-    color: var(--c-white);
-    font-size: 20px;
-    -unity-text-align: middle-center;
-    white-space: normal;
-}
-.row-menu__item:hover {
-    background-color: rgba(255, 255, 255, 0.15);
 }
 
 /* ------------------------------------------------------------------ */
@@ -614,14 +521,6 @@ PanelRendererRootElement {
     position: absolute;
     top: 8px;
     right: 11px;
-}
-
-.modal__title {
-    margin-top: 28px;
-    font-size: 30px;
-    -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
-    -unity-text-align: middle-center;
-    color: var(--c-black);
 }
 
 /* ------------------------------------------------------------------ */

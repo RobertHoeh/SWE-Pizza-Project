@@ -30,9 +30,8 @@ public class LogInScreen : UIScreen
         // TODO: check the username and password with the backend. On failure use
         //   ShowCardError("You have entered an incorrect username.") or
         //   ShowCardError("You have entered an incorrect password.")
-        // Placeholder until then: any username starting with "manager" signs in as a manager.
-        bool isManager = username.ToLower().StartsWith("manager");
-        Session.LogIn(username, isManager);
+        // Placeholder until then: any username and password are accepted.
+        Session.LogIn(username);
         HideCardError();
 
         UIManager.Instance.Modal<SuccessPopup>().Open(

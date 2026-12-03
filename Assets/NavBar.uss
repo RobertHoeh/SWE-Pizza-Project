@@ -24,16 +24,21 @@
     padding: 0 12px 0 14px;
 }
 
+.navbar__btn {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    font-size: 20px;
+}
+
+/* Only colours here: margins in a :hover rule would override the spacing
+   classes below (a pseudo-class selector wins) and resize the pill. */
 .navbar__btn,
 .navbar__btn:hover,
 .navbar__btn:focus,
 .navbar__btn:active {
-    margin: 0;
-    padding: 0;
-    border-width: 0;
     background-color: rgba(0, 0, 0, 0);
     color: #FFFFFF;
-    font-size: 20px;
 }
 
 .navbar__logo {

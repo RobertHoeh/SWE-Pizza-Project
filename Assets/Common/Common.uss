@@ -45,14 +45,6 @@
     display: none;
 }
 
-.bold {
-    -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
-}
-
-.grow {
-    flex-grow: 1;
-}
-
 .row {
     flex-direction: row;
 }
@@ -147,6 +139,13 @@ PanelRendererRootElement {
 /* Text inputs                                                        */
 /* ------------------------------------------------------------------ */
 
+/* Blinking caret: white on the dark lavender fill. Set on the inner parts too so the
+   text element that draws it picks it up. */
+.input,
+.input * {
+    --unity-cursor-color: var(--c-white);
+}
+
 /* Lavender input used on the purple cards */
 .input {
     margin: 0;
@@ -179,6 +178,13 @@ PanelRendererRootElement {
 }
 
 /* Input that sits inside a white table cell and looks like plain text */
+/* Blinking caret: black on the white table cell. Set on the inner parts too so the
+   text element that draws it picks it up. */
+.cell-input,
+.cell-input * {
+    --unity-cursor-color: var(--c-black);
+}
+
 .cell-input {
     margin: 0;
     flex-grow: 1;
@@ -201,6 +207,13 @@ PanelRendererRootElement {
 }
 
 /* Thin rounded outline input (receipt delivery method) */
+/* Blinking caret: black on the white fill. Set on the inner parts too so the
+   text element that draws it picks it up. */
+.outline-input,
+.outline-input * {
+    --unity-cursor-color: var(--c-black);
+}
+
 .outline-input {
     margin: 0;
     width: 175px;
@@ -246,7 +259,6 @@ PanelRendererRootElement {
 .btn--md { height: 47px; width: 204px; font-size: 22px; border-radius: 24px; }
 .btn--sm { height: 40px; width: 224px; font-size: 20px; border-radius: 20px; }
 .btn--xs { height: 37px; font-size: 18px; border-radius: 19px; }
-.btn--tiny { height: 24px; font-size: 13px; padding: 0 10px; border-radius: 12px; }
 
 .btn--green,
 .btn--green:hover,
@@ -273,15 +285,6 @@ PanelRendererRootElement {
 }
 .btn--lavender:active {
     background-color: var(--c-purple);
-}
-
-.btn--red,
-.btn--red:hover,
-.btn--red:focus {
-    background-color: var(--c-red);
-}
-.btn--red:active {
-    background-color: #CC0000;
 }
 
 /* Text-only link (e.g. "Forgot password?") */
@@ -319,7 +322,7 @@ PanelRendererRootElement {
 /* Icons built from plain elements                                    */
 /* ------------------------------------------------------------------ */
 
-/* White "+" (used in Place Order / New Item / Management Controls) */
+/* White "+" (used on the Place Order button) */
 .icon-plus {
     width: 60px;
     height: 60px;
@@ -364,27 +367,6 @@ PanelRendererRootElement {
 .icon-x__bar--a { rotate: 45deg; }
 .icon-x__bar--b { rotate: -45deg; }
 
-/* Vertical "more" dots (table action cells) */
-.dots,
-.dots:hover,
-.dots:focus {
-    margin: 0;
-    padding: 0;
-    width: 30px;
-    height: 40px;
-    border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
-    align-items: center;
-    justify-content: center;
-}
-.dots__dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 4px;
-    background-color: var(--c-black);
-    margin: 1.5px 0;
-}
-
 /* Check mark (L-shape rotated) */
 .icon-check {
     width: 13px;
@@ -417,7 +399,6 @@ PanelRendererRootElement {
     background-color: var(--c-purple-dark);
 }
 .fab--right { right: 18px; }
-.fab--left { left: 23px; }
 
 .fab__label {
     color: var(--c-white);
@@ -427,35 +408,12 @@ PanelRendererRootElement {
 }
 
 /* ------------------------------------------------------------------ */
-/* Data tables (orders / employees / menu)                            */
+/* Data table (order dashboard)                                      */
 /* ------------------------------------------------------------------ */
 .table {
     margin: 13px 0 0 12px;
     flex-grow: 1;
     flex-shrink: 1;
-}
-
-.table__top {
-    background-color: var(--c-purple);
-    border-top-left-radius: 15px;
-    border-top-right-radius: 15px;
-    height: 75px;
-    margin-right: 15px;
-    flex-direction: row;
-    align-items: center;
-    padding: 0 30px;
-}
-
-.table__title {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 0;
-    bottom: 0;
-    color: var(--c-white);
-    font-size: 25px;
-    -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
-    -unity-text-align: middle-center;
 }
 
 .table__header {
@@ -500,12 +458,6 @@ PanelRendererRootElement {
     padding: 12px 8px 12px 10px;
 }
 
-.table__cell--center {
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-}
-
 .table__text {
     font-size: 18px;
     -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
@@ -518,30 +470,6 @@ PanelRendererRootElement {
     -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
     color: var(--c-black);
     padding-left: 30px;
-}
-
-/* Small lavender popup shown next to a row's "more" dots */
-.row-menu {
-    position: absolute;
-    width: 118px;
-    background-color: var(--c-lavender);
-    border-radius: 10px;
-    padding: 4px 2px;
-}
-.row-menu__item,
-.row-menu__item:hover,
-.row-menu__item:focus {
-    margin: 0;
-    padding: 2px 4px;
-    border-width: 0;
-    background-color: rgba(0, 0, 0, 0);
-    color: var(--c-white);
-    font-size: 20px;
-    -unity-text-align: middle-center;
-    white-space: normal;
-}
-.row-menu__item:hover {
-    background-color: rgba(255, 255, 255, 0.15);
 }
 
 /* ------------------------------------------------------------------ */
@@ -616,14 +544,6 @@ PanelRendererRootElement {
     right: 11px;
 }
 
-.modal__title {
-    margin-top: 28px;
-    font-size: 30px;
-    -unity-font-definition: url("/Assets/arial-cufonfonts/ARIALBD.TTF");
-    -unity-text-align: middle-center;
-    color: var(--c-black);
-}
-
 /* ------------------------------------------------------------------ */
 /* Check boxes & radio buttons                                        */
 /* ------------------------------------------------------------------ */
@@ -662,24 +582,32 @@ PanelRendererRootElement {
     justify-content: center;
 }
 
+/* Selected radio button: a purple dot centred in the circle, smaller than it. */
 .choice .unity-radio-button__checkmark {
     background-image: none;
     background-color: rgba(0, 0, 0, 0);
-    border-radius: 3px;
-    width: 6px;
-    height: 6px;
+    border-radius: 4px;
+    width: 8px;
+    height: 8px;
 }
 
 .choice:checked .unity-radio-button__checkmark,
 .choice .unity-radio-button__input:checked .unity-radio-button__checkmark {
-    background-color: var(--c-black);
+    background-color: var(--c-purple);
 }
 
-/* Pink filled check box (receipt delivery method) */
-.choice--pink:checked .unity-toggle__checkmark,
-.choice--pink .unity-toggle__input:checked .unity-toggle__checkmark {
+/* Ticked check box: a purple square centred in the box, smaller than it.
+   The box has no inner element to colour, so CheckFill.png (a white square
+   with a clear 2px edge) is stretched over the inside of the box and tinted. */
+.choice .unity-toggle__checkmark {
     background-image: none;
-    background-color: var(--c-nav);
+}
+
+.choice:checked .unity-toggle__checkmark,
+.choice .unity-toggle__input:checked .unity-toggle__checkmark {
+    background-image: url("/Assets/Common/CheckFill.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    -unity-background-image-tint-color: var(--c-purple);
 }
 
 .choice .unity-label {

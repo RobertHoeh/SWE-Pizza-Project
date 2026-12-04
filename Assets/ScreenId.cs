@@ -8,9 +8,7 @@ public enum ScreenID
     FORGOT_PASSWORD,
     RESET_PASSWORD,
     ORDER_DASHBOARD,
-    EMPLOYEE_INFO,
-    COMPANY_EMPLOYEES,
-    MANAGE_MENU
+    EMPLOYEE_INFO
 }
 
 // Every popup that opens on top of the current page. Each value is paired
@@ -19,7 +17,5 @@ public enum ModalID
 {
     SUCCESS,
     ACCOUNT_MENU,
-    EMPLOYEE,
-    MENU_ITEM,
     PLACE_ORDER
 }

@@ -6,12 +6,6 @@ using Unity.VisualScripting.AssemblyQualifiedNameParser;
 using UnityEngine;
 using UnityEngine.Networking;
 
-// Fix for records (from the internet)
-namespace System.Runtime.CompilerServices
-{
-    internal static class IsExternalInit { }
-}
-
 public class Backend : MonoBehaviour
 {
     [SerializeField] string backendURL;

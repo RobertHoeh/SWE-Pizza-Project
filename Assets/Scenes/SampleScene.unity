@@ -211,52 +211,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 436675600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &47486936
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 47486938}
-  - component: {fileID: 47486937}
-  m_Layer: 0
-  m_Name: EmployeeModal
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &47486937
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 47486936}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6bdde30b91768334dad1820851d13312, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EmployeeModal
-  uxml: {fileID: 9197481963319205126, guid: d2b5e3d6c87d61940a5cd3bdb968e259, type: 3}
-  id: 2
---- !u!4 &47486938
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 47486936}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 436675600}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &168861557
 GameObject:
   m_ObjectHideFlags: 0
@@ -389,13 +343,9 @@ MonoBehaviour:
   - {fileID: 35010363}
   - {fileID: 1159209800}
   - {fileID: 1274934907}
-  - {fileID: 1835903473}
-  - {fileID: 1268878604}
   modalList:
   - {fileID: 168861558}
   - {fileID: 558955716}
-  - {fileID: 47486937}
-  - {fileID: 900631504}
   - {fileID: 1401887873}
   toastUxml: {fileID: 9197481963319205126, guid: 6510984474bb37e439162a09bca631b5, type: 3}
   startScreen: 0
@@ -442,12 +392,8 @@ Transform:
   - {fileID: 35010364}
   - {fileID: 1159209801}
   - {fileID: 1274934908}
-  - {fileID: 1835903474}
-  - {fileID: 1268878605}
   - {fileID: 168861559}
   - {fileID: 558955717}
-  - {fileID: 47486938}
-  - {fileID: 900631505}
   - {fileID: 1401887874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -830,52 +776,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 436675600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &900631503
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 900631505}
-  - component: {fileID: 900631504}
-  m_Layer: 0
-  m_Name: MenuItemModal
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &900631504
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900631503}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c1bd8abb5703df8439b9adbe89d95b2a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuItemModal
-  uxml: {fileID: 9197481963319205126, guid: 99cd08786009ce346aa9ec8d60458e1c, type: 3}
-  id: 3
---- !u!4 &900631505
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 900631503}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 436675600}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1031317495
 GameObject:
   m_ObjectHideFlags: 0
@@ -1045,52 +945,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 436675600}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1268878603
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1268878605}
-  - component: {fileID: 1268878604}
-  m_Layer: 0
-  m_Name: ManageMenuScreen
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1268878604
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268878603}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5a374430c297c5448b95a1e10f436d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageMenuScreen
-  uxml: {fileID: 9197481963319205126, guid: 2e3278283cb8d61488302291b26d6cfe, type: 3}
-  id: 8
---- !u!4 &1268878605
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1268878603}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 436675600}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1274934906
 GameObject:
   m_ObjectHideFlags: 0
@@ -1167,7 +1021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlaceOrderModal
   uxml: {fileID: 9197481963319205126, guid: a4f280480fa9cf144815cbe8f2c60ef7, type: 3}
-  id: 4
+  id: 2
 --- !u!4 &1401887874
 Transform:
   m_ObjectHideFlags: 0
@@ -1175,52 +1029,6 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1401887872}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 436675600}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1835903472
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1835903474}
-  - component: {fileID: 1835903473}
-  m_Layer: 0
-  m_Name: CompanyEmployeesScreen
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1835903473
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1835903472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e0b6ae3f0bbb6e409fe7e38d8c1308e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CompanyEmployeesScreen
-  uxml: {fileID: 9197481963319205126, guid: 866cb6732055d0a4a982af606c67a9b6, type: 3}
-  id: 7
---- !u!4 &1835903474
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1835903472}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}

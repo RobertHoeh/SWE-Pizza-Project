@@ -1,4 +1,4 @@
-/* OrderDashboardScreen.uss — order table + floating buttons (mockup slides 30, 77, 81, 82). */
+/* OrderDashboardScreen.uss — order table + Place Order button (mockup slides 30, 77). */
 
 /* column widths (px at 1200 reference width) */
 .order-col-id { width: 109px; flex-shrink: 0; }
@@ -17,20 +17,3 @@
     min-height: 91px;
 }
 
-.dashboard__mgmt-label {
-    width: 132px;
-    font-size: 19px;
-}
-
-/* Popup above the "Management Controls" button (slide 82) */
-.dashboard__mgmt-menu {
-    position: absolute;
-    left: 16px;
-    bottom: 109px;
-    width: 204px;
-    height: 115px;
-    background-color: var(--c-purple);
-    border-radius: 23px;
-    justify-content: space-around;
-    padding: 6px 0;
-}

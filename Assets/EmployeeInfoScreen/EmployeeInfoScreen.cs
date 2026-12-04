@@ -3,9 +3,10 @@ using UnityEngine.UIElements;
 
 // "EMPLOYEE INFORMATION" for the signed-in user (mockup slides 32-38).
 // "Edit Information" unlocks the fields; pressing it again saves them.
+// Department is never editable here.
 public class EmployeeInfoScreen : UIScreen
 {
-    static readonly string[] Fields = { "NameField", "DepartmentField", "PhoneField", "EmailField", "UsernameField" };
+    static readonly string[] Fields = { "NameField", "PhoneField", "EmailField", "UsernameField" };
 
     Button editButton;
     bool editing;
@@ -37,12 +38,6 @@ public class EmployeeInfoScreen : UIScreen
         if (Fields.Any(f => Root.FieldText(f) == ""))
         {
             UIManager.Instance.ShowError("One or more fields is not filled out");
-            return;
-        }
-
-        if (!Session.IsManager && Root.FieldText("DepartmentField") != savedValues[1])
-        {
-            UIManager.Instance.ShowError("Only managers can edit department information. Please change back or contact your manager");
             return;
         }
 

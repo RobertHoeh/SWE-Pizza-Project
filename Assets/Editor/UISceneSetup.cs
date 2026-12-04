@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -8,7 +9,8 @@ using UnityEngine.UIElements;
 // Builds (or rebuilds) the "UI" object in the open scene: a UIDocument showing
 // BaseLayer.uxml, the UIManager, and one child object per page / popup with
 // its uxml and id filled in. Any PanelRenderer objects are switched off.
-// Safe to run again after adding a page: existing objects are reused.
+// Safe to run again after adding or removing a page: existing objects are
+// reused and children of "UI" that aren't listed below are deleted.
 public static class UISceneSetup
 {
     static readonly (Type type, ScreenID id, string uxml)[] Screens =
@@ -20,16 +22,12 @@ public static class UISceneSetup
         (typeof(ResetPasswordScreen), ScreenID.RESET_PASSWORD, "Assets/ResetPasswordScreen/ResetPasswordScreen.uxml"),
         (typeof(OrderDashboardScreen), ScreenID.ORDER_DASHBOARD, "Assets/OrderDashboardScreen/OrderDashboardScreen.uxml"),
         (typeof(EmployeeInfoScreen), ScreenID.EMPLOYEE_INFO, "Assets/EmployeeInfoScreen/EmployeeInfoScreen.uxml"),
-        (typeof(CompanyEmployeesScreen), ScreenID.COMPANY_EMPLOYEES, "Assets/CompanyEmployeesScreen/CompanyEmployeesScreen.uxml"),
-        (typeof(ManageMenuScreen), ScreenID.MANAGE_MENU, "Assets/ManageMenuScreen/ManageMenuScreen.uxml"),
     };
 
     static readonly (Type type, ModalID id, string uxml)[] Modals =
     {
         (typeof(SuccessPopup), ModalID.SUCCESS, "Assets/Common/SuccessPopup.uxml"),
         (typeof(AccountMenu), ModalID.ACCOUNT_MENU, "Assets/Common/AccountMenu.uxml"),
-        (typeof(EmployeeModal), ModalID.EMPLOYEE, "Assets/EmployeeModal/EmployeeModal.uxml"),
-        (typeof(MenuItemModal), ModalID.MENU_ITEM, "Assets/MenuItemModal/MenuItemModal.uxml"),
         (typeof(PlaceOrderModal), ModalID.PLACE_ORDER, "Assets/PlaceOrderModal/PlaceOrderModal.uxml"),
     };
 
@@ -69,6 +67,15 @@ public static class UISceneSetup
         modalList.ClearArray();
         foreach (var (type, id, uxml) in Modals)
             Append(modalList, MakeChild(ui, type, (int)id, uxml));
+
+        // Remove child objects left over from pages / popups that were taken out.
+        var keep = Screens.Select(s => s.type.Name).Concat(Modals.Select(m => m.type.Name)).ToHashSet();
+        foreach (Transform child in ui.transform.Cast<Transform>().ToList())
+        {
+            if (keep.Contains(child.name)) continue;
+            Debug.Log($"UI setup: removed leftover object '{child.name}'");
+            Undo.DestroyObjectImmediate(child.gameObject);
+        }
 
         manager.ApplyModifiedProperties();
         EditorSceneManager.MarkSceneDirty(ui.scene);

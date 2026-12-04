@@ -26,6 +26,7 @@ public class Backend : MonoBehaviour
         CustomerAPI.sectionURL = $"{backendURL}/customer";
         OrderAPI.sectionURL = $"{backendURL}/order";
         AccountAPI.sectionURL = backendURL;
+        MenuAPI.sectionURL = $"{backendURL}/menu";
     }
 
     public static IEnumerator Get<TRes>(string url, Action<TRes> onDone, Action<string> onError = null)
@@ -174,4 +175,27 @@ public static class AccountAPI
 
     public static IEnumerator ValidateCode(ValidateInfo data, Action<string> onDone, Action<string> onError = null) =>
         Backend.Post($"{sectionURL}/signup", data, onDone, onError);
+
+    public static IEnumerator ResetPassword(LoginInfo data, Action<string> onDone, Action<string> onError = null) =>
+    Backend.Post($"{sectionURL}/reset-password", data, onDone, onError);
+
+    public static IEnumerator ForgotPassword(ForgotPasswordInfo data, Action<string> onDone, Action<string> onError = null) =>
+    Backend.Post($"{sectionURL}/forgot-password", data, onDone, onError);
+}
+
+public static class MenuAPI
+{
+    public static string sectionURL;
+
+    public static IEnumerator GetAll(Action<AllMenuItems> onDone,Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/all", onDone, onError);
+
+    public static IEnumerator Post(MenuItemModal.Item data,Action<MenuItemRecord> onDone,Action<string> onError = null) =>
+        Backend.Post($"{sectionURL}", data, onDone, onError);
+
+    public static IEnumerator Put(int MenuID, MenuItemModal.Item data,Action<MenuItemRecord> onDone,Action<string> onError = null) =>
+        Backend.Put($"{sectionURL}/{MenuID}", data, onDone, onError);
+
+    public static IEnumerator Delete(int MenuID,Action<string> onDone,Action<string> onError = null) =>
+        Backend.Delete($"{sectionURL}/{MenuID}", onDone, onError);
 }

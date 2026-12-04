@@ -94,6 +94,13 @@ public class TableRows
         row.RemoveFromHierarchy();
     }
 
+    public void ClearRows()
+    {
+        HideMenu();
+        rows.Clear();
+        SelectedRow = null;
+    }
+
     // Shows only the rows for which keep(row values) is true.
     public void Filter(Func<string[], bool> keep)
     {

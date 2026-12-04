@@ -74,3 +74,22 @@ public class ValidateInfo
 {
     public string SingupCode;
 }
+
+[System.Serializable]
+public class ForgotPasswordInfo
+{
+    public string email;
+}
+
+[System.Serializable]
+public class AllMenuItems
+{
+    public MenuItemRecord[] Items;
+}
+
+[System.Serializable]
+public class MenuItemRecord
+{
+    public int Id;
+    public string Name, Type, Sizes, Cost;
+}

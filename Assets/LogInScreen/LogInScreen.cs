@@ -26,19 +26,35 @@ public class LogInScreen : UIScreen
             ShowCardError("Password or username missing");
             return;
         }
+        
+        LoginInfo data = new LoginInfo();
+        data.Username = username;
+        data.Password = password;
+        bool isManager = username.ToLower().StartsWith("manager");
+
+        StartCoroutine(AccountAPI.Login(data,
+            (response) =>
+            {
+                Session.LogIn(username, isManager);
+                HideCardError();
+
+                UIManager.Instance.Modal<SuccessPopup>().Open(
+                    "LOGIN SUCCESSFUL",
+                    "You have successfully signed into your account.",
+                    "Go to Dashboard",
+                    () => UIManager.Instance.Show(ScreenID.ORDER_DASHBOARD));
+            },
+            (error) =>
+            {
+                ShowCardError(error);
+            }
+        ));
 
         // TODO: check the username and password with the backend. On failure use
         //   ShowCardError("You have entered an incorrect username.") or
         //   ShowCardError("You have entered an incorrect password.")
         // Placeholder until then: any username starting with "manager" signs in as a manager.
-        bool isManager = username.ToLower().StartsWith("manager");
-        Session.LogIn(username, isManager);
-        HideCardError();
+        
 
-        UIManager.Instance.Modal<SuccessPopup>().Open(
-            "LOGIN SUCCESSFUL",
-            "You have successfully signed into your account.",
-            "Go to Dashboard",
-            () => UIManager.Instance.Show(ScreenID.ORDER_DASHBOARD));
     }
 }

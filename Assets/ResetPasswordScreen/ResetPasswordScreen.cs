@@ -36,16 +36,27 @@ public class ResetPasswordScreen : UIScreen
             return;
         }
 
-        // TODO: save the new password with the backend.
-        HideCardError();
-        UIManager.Instance.Modal<SuccessPopup>().Open(
-            "PASSWORD SUCCESSFULLY CHANGED!",
-            "Congratulations, your password has been successfully changed. You may now sign in to your account",
-            "Go to Sign In",
-            () =>
-            {
-                Session.LogOut();
-                UIManager.Instance.Show(ScreenID.LOGIN);
-            });
+        LoginInfo data = new LoginInfo();
+        data.Password = password;
+
+        StartCoroutine(AccountAPI.ResetPassword(data, 
+        (response) =>
+        {
+            HideCardError();
+
+            UIManager.Instance.Modal<SuccessPopup>().Open(
+                "PASSWORD SUCCESSFULLY CHANGED!",
+                "Congratulations, your password has been successfully changed. You may now sign in to your account",
+                "Go to Sign In",
+                () =>
+                {
+                    Session.LogOut();
+                    UIManager.Instance.Show(ScreenID.LOGIN);
+                });
+        },
+        (error) =>
+        {
+            ShowCardError("Unable to change password. Please try again.");
+        }));
     }
 }

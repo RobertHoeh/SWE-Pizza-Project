@@ -35,7 +35,7 @@ public class LogInScreen : UIScreen
         StartCoroutine(AccountAPI.Login(data,
             (response) =>
             {
-                Session.LogIn(username, isManager);
+                Session.LogIn(username);
                 HideCardError();
 
                 UIManager.Instance.Modal<SuccessPopup>().Open(

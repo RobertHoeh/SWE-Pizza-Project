@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Text;
+using Newtonsoft.Json;
 using Unity.VisualScripting;
 using Unity.VisualScripting.AssemblyQualifiedNameParser;
 using UnityEngine;
@@ -23,6 +24,18 @@ public class Backend : MonoBehaviour
         MenuAPI.sectionURL = $"{backendURL}/menu";
     }
 
+    // Fields left null aren't sent, so partial updates only change what was filled in.
+    static readonly JsonSerializerSettings jsonSettings = new JsonSerializerSettings
+    {
+        NullValueHandling = NullValueHandling.Ignore
+    };
+
+    static string ToJson<T>(T data) => JsonConvert.SerializeObject(data, jsonSettings);
+
+    // Action<string> callbacks get the raw reply text (e.g. {"message": "..."}).
+    static T FromJson<T>(string json) =>
+        typeof(T) == typeof(string) ? (T)(object)json : JsonConvert.DeserializeObject<T>(json, jsonSettings);
+
     public static IEnumerator Get<TRes>(string url, Action<TRes> onDone, Action<string> onError = null)
     {
         using var req = UnityWebRequest.Get(url);
@@ -35,14 +48,14 @@ public class Backend : MonoBehaviour
             yield break;
         }
 
-        var parsed = JsonUtility.FromJson<TRes>(req.downloadHandler.text);
+        var parsed = FromJson<TRes>(req.downloadHandler.text);
 
         onDone.Invoke(parsed);
     }
 
     public static IEnumerator Post<TReq, TRes>(string url, TReq data, Action<TRes> onDone, Action<string> onError = null)
     {
-        string json = JsonUtility.ToJson(data);
+        string json = ToJson(data);
 
         using var req = UnityWebRequest.Post(url, json, "application/json");
         req.timeout = 10;
@@ -52,18 +65,18 @@ public class Backend : MonoBehaviour
         if (req.result != UnityWebRequest.Result.Success)
         {
             Debug.LogError($"{req.responseCode} {req.error}\n{req.downloadHandler.text}");
-            onError?.Invoke(null);
+            onError?.Invoke(req.error);
             yield break;
         }
 
-        var parsed = JsonUtility.FromJson<TRes>(req.downloadHandler.text);
+        var parsed = FromJson<TRes>(req.downloadHandler.text);
 
         onDone.Invoke(parsed);
     }
 
     public static IEnumerator Put<TReq, TRes>(string url, TReq data, Action<TRes> onDone, Action<string> onError = null)
     {
-        string json = JsonUtility.ToJson(data);
+        string json = ToJson(data);
 
         byte[] bytes = Encoding.UTF8.GetBytes(json);
 
@@ -75,11 +88,11 @@ public class Backend : MonoBehaviour
         if (req.result != UnityWebRequest.Result.Success)
         {
             Debug.LogError($"{req.responseCode} {req.error}\n{req.downloadHandler.text}");
-            onError?.Invoke(null);
+            onError?.Invoke(req.error);
             yield break;
         }
 
-        var parsed = JsonUtility.FromJson<TRes>(req.downloadHandler.text);
+        var parsed = FromJson<TRes>(req.downloadHandler.text);
 
         onDone.Invoke(parsed);
     }
@@ -93,11 +106,11 @@ public class Backend : MonoBehaviour
         if (req.result != UnityWebRequest.Result.Success)
         {
             Debug.LogError($"{req.responseCode} {req.error}");
-            onError?.Invoke(null);
+            onError?.Invoke(req.error);
             yield break;
         }
 
-        var parsed = JsonUtility.FromJson<TRes>(req.downloadHandler.text);
+        var parsed = FromJson<TRes>(req.downloadHandler.text);
 
         onDone.Invoke(parsed);
     }
@@ -111,7 +124,7 @@ public static class EmployeeAPI
         Backend.Get($"{sectionURL}/{EmployeeID}", onDone, onError);
 
     public static IEnumerator Post(EmployeeRecord data, Action<EmployeeRecord> onDone, Action<string> onError = null) =>
-        Backend.Post(sectionURL, data, onDone, onError);
+        Backend.Post($"{sectionURL}/", data, onDone, onError);
 
     public static IEnumerator Put(int EmployeeID, EmployeeRecord data, Action<EmployeeRecord> onDone, Action<string> onError = null) =>
         Backend.Put($"{sectionURL}/{EmployeeID}", data, onDone, onError);
@@ -127,17 +140,19 @@ public static class CustomerAPI
 {
     public static string sectionURL;
 
-    public static IEnumerator GetName(string name, Action<CustomerRecord> onDone, Action<string> onError = null) =>
-        Backend.Get($"{sectionURL}/{name}", onDone, onError);
-
-    public static IEnumerator GetID(int CustomerID, Action<CustomerRecord> onDone, Action<string> onError = null) =>
-        Backend.Get($"{sectionURL}/{CustomerID}", onDone, onError);
+    // The backend looks the customer up by phone number first, then by name.
+    public static IEnumerator Get(string phoneOrName, Action<CustomerRecord> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/{Uri.EscapeDataString(phoneOrName)}", onDone, onError);
 
     public static IEnumerator Post(CustomerRecord data, Action<CustomerRecord> onDone, Action<string> onError = null) =>
-        Backend.Post($"{sectionURL}", data, onDone, onError);
+        Backend.Post($"{sectionURL}/", data, onDone, onError);
 
-    public static IEnumerator Put(int CustomerID, CustomerRecord data, Action<CustomerRecord> onDone, Action<string> onError = null) =>
-        Backend.Put($"{sectionURL}/{CustomerID}", data, onDone, onError);
+    // Only the fields filled in on data are changed.
+    public static IEnumerator Put(string phone, CustomerRecord data, Action<CustomerRecord> onDone, Action<string> onError = null) =>
+        Backend.Put($"{sectionURL}/{Uri.EscapeDataString(phone)}", data, onDone, onError);
+
+    public static IEnumerator Delete(string phone, Action<string> onDone, Action<string> onError = null) =>
+        Backend.Delete($"{sectionURL}/{Uri.EscapeDataString(phone)}", onDone, onError);
 }
 
 public static class OrderAPI
@@ -147,13 +162,14 @@ public static class OrderAPI
     public static IEnumerator Get(int OrderID, Action<OrderRecord> onDone, Action<string> onError = null) =>
         Backend.Get($"{sectionURL}/{OrderID}", onDone, onError);
 
-    public static IEnumerator GetAllToday(Action<OrderRecord> onDone, Action<string> onError = null) =>
+    public static IEnumerator GetAllToday(Action<AllOrders> onDone, Action<string> onError = null) =>
         Backend.Get($"{sectionURL}/alltoday", onDone, onError);
 
-    public static IEnumerator Post(OrderRecord data, Action<OrderRecord> onDone, Action<string> onError = null) =>
+    public static IEnumerator Post(OrderInfo data, Action<OrderRecord> onDone, Action<string> onError = null) =>
         Backend.Post($"{sectionURL}", data, onDone, onError);
 
-    public static IEnumerator Put(int OrderID, OrderRecord data, Action<OrderRecord> onDone, Action<string> onError = null) =>
+    // Only the fields filled in on data are changed.
+    public static IEnumerator Put(int OrderID, OrderInfo data, Action<OrderRecord> onDone, Action<string> onError = null) =>
         Backend.Put($"{sectionURL}/{OrderID}", data, onDone, onError);
 }
 
@@ -161,9 +177,11 @@ public static class AccountAPI
 {
     public static string sectionURL;
 
-    public static IEnumerator Login(LoginInfo data, Action<string> onDone, Action<string> onError = null) =>
+    // Replies with the signed-in employee (password left blank).
+    public static IEnumerator Login(LoginInfo data, Action<EmployeeRecord> onDone, Action<string> onError = null) =>
         Backend.Post($"{sectionURL}/login", data, onDone, onError);
 
+    // TODO: the routes below aren't on the backend yet.
     public static IEnumerator Signup(SignupInfo data, Action<string> onDone, Action<string> onError = null) =>
         Backend.Post($"{sectionURL}/signup", data, onDone, onError);
 
@@ -184,6 +202,10 @@ public static class MenuAPI
     public static IEnumerator GetAll(Action<AllMenuItems> onDone,Action<string> onError = null) =>
         Backend.Get($"{sectionURL}/all", onDone, onError);
 
+    public static IEnumerator Get(int MenuID, Action<MenuItemRecord> onDone, Action<string> onError = null) =>
+        Backend.Get($"{sectionURL}/{MenuID}", onDone, onError);
+
+    // TODO: the routes below aren't on the backend yet.
     public static IEnumerator Post(MenuItemModal.Item data,Action<MenuItemRecord> onDone,Action<string> onError = null) =>
         Backend.Post($"{sectionURL}", data, onDone, onError);
 

@@ -35,7 +35,7 @@ public class LogInScreen : UIScreen
         StartCoroutine(AccountAPI.Login(data,
             (response) =>
             {
-                Session.LogIn(username);
+                Session.LogIn(username, response.ID);
                 HideCardError();
 
                 UIManager.Instance.Modal<SuccessPopup>().Open(
@@ -46,15 +46,11 @@ public class LogInScreen : UIScreen
             },
             (error) =>
             {
-                ShowCardError(error);
+                // the backend answers 401 for a wrong username or password
+                ShowCardError(error != null && error.Contains("401")
+                    ? "You have entered an incorrect username or password."
+                    : "Could not reach the server. Please try again.");
             }
         ));
-
-        // TODO: check the username and password with the backend. On failure use
-        //   ShowCardError("You have entered an incorrect username.") or
-        //   ShowCardError("You have entered an incorrect password.")
-        // Placeholder until then: any username starting with "manager" signs in as a manager.
-        
-
     }
 }

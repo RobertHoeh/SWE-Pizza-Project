@@ -13,6 +13,11 @@ public class PlaceOrderModal : UIModal
         public List<string> Details;
         public int UnitPrice;
         public int Quantity = 1;
+
+        // what the backend needs for this item
+        public int ItemID;
+        public string Sauce;
+        public List<string> Toppings = new();
     }
 
     static readonly string[] StepPanels = { "StepRecordOrder", "StepCustomerInfo", "StepReceipt" };
@@ -23,6 +28,8 @@ public class PlaceOrderModal : UIModal
     readonly List<CartItem> cart = new();
     ScrollView orderItems;
     int step;
+    MenuItemRecord[] menu;          // the backend's menu, loaded when the popup opens
+    CustomerRecord foundCustomer;   // the customer record found / saved in step 2
 
     protected override void OnBind(VisualElement root)
     {
@@ -54,13 +61,14 @@ public class PlaceOrderModal : UIModal
         // step 2: customer lookup
         root.OnClick("FindCustomerButton", FindCustomer);
         root.OnClick("UseThisInfoButton", UseCustomerInfo);
-        root.OnClick("UpdateCustomerButton", UseCustomerInfo); // TODO: also save the changed record in the backend.
-        root.OnClick("CreateRecordButton", UseCustomerInfo);   // TODO: also create the record in the backend.
+        root.OnClick("UpdateCustomerButton", () => SaveCustomer(create: false));
+        root.OnClick("CreateRecordButton", () => SaveCustomer(create: true));
 
         // step 3: receipt
         root.OnClick("ReviewOrderButton", ReviewOrder);
         root.OnClick("PlaceOrderButton", PlaceOrder);
-        root.OnClick("OkButton", Close);
+        // back to the dashboard, which reloads its rows with the new order
+        root.OnClick("OkButton", () => UIManager.Instance.Show(ScreenID.ORDER_DASHBOARD));
         root.OnClick("CancelOrderButton", () =>
         {
             // TODO: cancel the order in the backend.
@@ -70,6 +78,11 @@ public class PlaceOrderModal : UIModal
 
     protected override void OnOpen()
     {
+        foundCustomer = null;
+        StartCoroutine(MenuAPI.GetAll(
+            all => menu = all.Items,
+            error => UIManager.Instance.ShowError("Could not load the menu.")));
+
         cart.Clear();
         RebuildCart();
         ClearSelections(Root.Q("StepRecordOrder"));
@@ -125,11 +138,15 @@ public class PlaceOrderModal : UIModal
             return;
         }
 
+        // premade pizzas don't pick a crust, so they use the backend's Regular crust
+        var itemId = PizzaItemID(size.text, "Regular");
+        if (itemId == null) return;
+
         var name = pizza.Q(className: "premade__info")?.Q<Label>()?.text ?? "Pizza";
         var toppings = CheckedToggles(pizza);
         var details = new List<string> { size.text + " size" };
         details.AddRange(toppings.Select(t => t.text));
-        AddToCart(name, details, Price(size) + toppings.Sum(Price));
+        AddToCart(name, details, Price(size) + toppings.Sum(Price), itemId.Value, null, toppings);
         ClearSelections(pizza);
     }
 
@@ -144,10 +161,13 @@ public class PlaceOrderModal : UIModal
         if (size == null) { UIManager.Instance.ShowError("Select size before adding to cart"); return; }
         if (sauce == null) { UIManager.Instance.ShowError("Select sauce before adding to cart"); return; }
 
+        var itemId = PizzaItemID(size.text, crust.text);
+        if (itemId == null) return;
+
         var toppings = CheckedToggles(panel);
         var details = new List<string> { crust.text + " crust", size.text, sauce.text };
         details.AddRange(toppings.Select(t => t.text));
-        AddToCart("Custom Pizza", details, Price(size) + toppings.Sum(Price));
+        AddToCart("Custom Pizza", details, Price(size) + toppings.Sum(Price), itemId.Value, Capitalize(sauce.text), toppings);
         ClearSelections(panel);
     }
 
@@ -162,16 +182,24 @@ public class PlaceOrderModal : UIModal
             UIManager.Instance.ShowError("Select a Item before adding to cart");
             return;
         }
-        foreach (var pick in picks) AddToCart(pick.text, new List<string>(), Price(pick));
+        var itemIds = picks.Select(pick => SideItemID(pick.text)).ToList();
+        if (itemIds.Contains(null)) return;
+
+        for (int i = 0; i < picks.Count; i++)
+            AddToCart(picks[i].text, new List<string>(), Price(picks[i]), itemIds[i].Value, null, new List<Toggle>());
         ClearSelections(panel);
     }
 
-    void AddToCart(string name, List<string> details, int price)
+    void AddToCart(string name, List<string> details, int price, int itemId, string sauce, List<Toggle> toppings)
     {
         // the same item again just raises its quantity
         var existing = cart.FirstOrDefault(c => c.Name == name && c.Details.SequenceEqual(details));
         if (existing != null) existing.Quantity++;
-        else cart.Add(new CartItem { Name = name, Details = details, UnitPrice = price });
+        else cart.Add(new CartItem
+        {
+            Name = name, Details = details, UnitPrice = price,
+            ItemID = itemId, Sauce = sauce, Toppings = toppings.Select(t => Capitalize(t.text)).ToList()
+        });
         UIManager.Instance.HideError();
         RebuildCart();
     }
@@ -206,6 +234,28 @@ public class PlaceOrderModal : UIModal
         Root.Q<Label>("OrderTotal").text = cart.Sum(c => c.UnitPrice * c.Quantity) + "$";
     }
 
+    // Backend menu id of a pizza ("small", "thin" -> "Small Thin Crust Pizza").
+    int? PizzaItemID(string size, string crust) =>
+        MenuItemID(i => Same(i.Sizes, size) && Same(i.Crust, crust), $"{Capitalize(size)} {crust} crust pizza");
+
+    // Backend menu id of a side. Drinks have sizes on the backend; the popup doesn't, so they're Medium.
+    int? SideItemID(string name) =>
+        MenuItemID(i => Same(i.Name, name) || Same(i.Name, "Medium " + name), name);
+
+    int? MenuItemID(System.Func<MenuItemRecord, bool> match, string what)
+    {
+        if (menu == null)
+        {
+            UIManager.Instance.ShowError("The menu hasn't loaded from the server yet");
+            return null;
+        }
+        var item = menu.FirstOrDefault(match);
+        if (item == null) UIManager.Instance.ShowError(what + " isn't on the menu");
+        return item?.Id;
+    }
+
+    static bool Same(string a, string b) => string.Equals(a?.Trim(), b?.Trim(), System.StringComparison.OrdinalIgnoreCase);
+
     void ChangeQuantity(CartItem item, int change)
     {
         item.Quantity += change;
@@ -226,13 +276,24 @@ public class PlaceOrderModal : UIModal
 
         ShowPanel("FindingPanel", "LookupPanel", "RecordPanel");
 
-        // TODO: look the customer up in the backend instead of this placeholder,
-        // which only "finds" the sample customer from the mockups after a short wait.
-        Root.schedule.Execute(() =>
-        {
-            bool found = phone == "770-362-3213";
-            ShowRecord(found, phone, found ? "John Something" : "", found ? "32 Charlotte Ave.\nMarietta GA" : "");
-        }).StartingIn(800);
+        foundCustomer = null;
+        StartCoroutine(CustomerAPI.Get(phone,
+            customer =>
+            {
+                foundCustomer = customer;
+                ShowRecord(true, customer.Phone, customer.Name, FormatAddress(customer));
+            },
+            error =>
+            {
+                // the backend answers 404 when there's no record for this number
+                if (error != null && error.Contains("404"))
+                {
+                    ShowRecord(false, phone, "", "");
+                    return;
+                }
+                ShowPanel("LookupPanel", "FindingPanel", "RecordPanel");
+                UIManager.Instance.ShowError("Could not reach the server. Please try again.");
+            }));
     }
 
     void ShowRecord(bool found, string phone, string name, string address)
@@ -248,13 +309,61 @@ public class PlaceOrderModal : UIModal
         Root.SetField("RecordAptField", "");
     }
 
-    void UseCustomerInfo()
+    bool CustomerFieldsFilled()
     {
         if (Root.FieldText("RecordNameField") == "" || Root.FieldText("RecordAddressField") == "")
         {
             UIManager.Instance.ShowError("Must not leave Address and/or Name Empty");
-            return;
+            return false;
         }
+        return true;
+    }
+
+    // "Update Information" / "Create Record": save the fields to the backend, then continue.
+    void SaveCustomer(bool create)
+    {
+        if (!CustomerFieldsFilled()) return;
+
+        var record = CustomerFromFields();
+        void Saved(CustomerRecord customer)
+        {
+            foundCustomer = customer;
+            UseCustomerInfo();
+        }
+        void Failed(string error) =>
+            UIManager.Instance.ShowError(create ? "Could not create the customer record." : "Could not update the customer record.");
+
+        StartCoroutine(create
+            ? CustomerAPI.Post(record, Saved, Failed)
+            : CustomerAPI.Put(foundCustomer.Phone, record, Saved, Failed));
+    }
+
+    // The address box holds "street" on the first line and "city state zip" on the second.
+    // The apartment field is only shown on the receipt; the backend has no column for it.
+    CustomerRecord CustomerFromFields()
+    {
+        var record = new CustomerRecord { Phone = Root.FieldText("RecordPhoneField"), Name = Root.FieldText("RecordNameField") };
+        var lines = Root.FieldText("RecordAddressField").Split('\n');
+        record.StreetAddress = lines[0].Trim();
+        if (lines.Length > 1)
+        {
+            var words = Regex.Split(lines[1].Trim(), @"[\s,]+").Where(w => w != "").ToList();
+            if (words.Count > 0 && Regex.IsMatch(words[^1], @"^\d{5}$")) { record.ZipCodes = new[] { words[^1] }; words.RemoveAt(words.Count - 1); }
+            if (words.Count > 1 && Regex.IsMatch(words[^1], @"^[A-Za-z]{2}$")) { record.State = words[^1].ToUpper(); words.RemoveAt(words.Count - 1); }
+            record.City = string.Join(" ", words);
+        }
+        return record;
+    }
+
+    static string FormatAddress(CustomerRecord c)
+    {
+        var place = string.Join(" ", new[] { c.City, c.State, c.ZipCodes?.FirstOrDefault() }.Where(p => !string.IsNullOrEmpty(p)));
+        return place == "" ? c.StreetAddress ?? "" : (c.StreetAddress ?? "") + "\n" + place;
+    }
+
+    void UseCustomerInfo()
+    {
+        if (!CustomerFieldsFilled()) return;
         // TODO: check the address is real with the backend, else
         // ShowError("Must be a Real Address")
         Root.SetField("ReceiptPhoneField", Root.FieldText("RecordPhoneField"));
@@ -287,10 +396,44 @@ public class PlaceOrderModal : UIModal
 
     void PlaceOrder()
     {
-        // TODO: send the order (cart, customer, receipt choices) to the backend.
-        Root.Q<Label>("PlacedWaitTime").text = Root.Q<Label>("ReviewWaitTime").text;
-        ShowPanel("PlacedPanel", "DeliveryPanel", "ReviewPanel");
-        Root.SetHidden("BackButton", true);
+        if (Session.UserID == null)
+        {
+            UIManager.Instance.ShowError("Sign in before placing an order");
+            return;
+        }
+
+        bool delivery = Root.Q<Toggle>("DeliveryToggle").value;
+        var feeText = Root.Q<Label>(className: "po-delivery__fee")?.text ?? "";
+        int fee = delivery && int.TryParse(Regex.Replace(feeText, "[^0-9]", ""), out var f) ? f : 0;
+
+        var order = new OrderInfo
+        {
+            UserID = Session.UserID,
+            Phone = foundCustomer?.Phone ?? Root.FieldText("RecordPhoneField"),
+            FulfillmentType = delivery ? "Delivery" : "Pickup",
+            DeliveryFee = fee,
+            Items = cart.Select(c => new OrderItem
+            {
+                ItemID = c.ItemID,
+                Sauce = c.Sauce,
+                Toppings = c.Toppings.Count > 0 ? c.Toppings.ToArray() : null,
+                Quantity = c.Quantity,
+                ItemCost = c.UnitPrice,
+            }).ToArray(),
+            PaymentMethod = "Cash", // TODO: the popup has no payment step yet.
+            TotalPrice = cart.Sum(c => c.UnitPrice * c.Quantity) + fee,
+        };
+
+        StartCoroutine(OrderAPI.Post(order,
+            placed =>
+            {
+                Root.Q<Label>("PlacedWaitTime").text = placed.EstimatedPickupTime != null
+                    ? "Ready around " + placed.EstimatedPickupTime
+                    : Root.Q<Label>("ReviewWaitTime").text;
+                ShowPanel("PlacedPanel", "DeliveryPanel", "ReviewPanel");
+                Root.SetHidden("BackButton", true);
+            },
+            error => UIManager.Instance.ShowError("Could not place the order. Please try again.")));
     }
 
     // ---------------- helpers ----------------

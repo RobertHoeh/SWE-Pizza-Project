@@ -21,9 +21,30 @@ public class EmployeeInfoScreen : UIScreen
 
     protected override void Refresh()
     {
-        // TODO: load the signed-in employee's details from the backend.
         if (Session.LoggedIn) Root.SetField("UsernameField", Session.Username);
         SetEditing(false);
+
+        if (Session.UserID == null) return;
+        StartCoroutine(EmployeeAPI.Get(Session.UserID.Value,
+            employee =>
+            {
+                Root.SetField("NameField", employee.Name ?? "");
+                Root.SetField("PhoneField", employee.Contact ?? "");
+                Root.SetField("EmailField", employee.Email ?? "");
+            },
+            error => UIManager.Instance.ShowError("Could not load your information.")));
+    }
+
+    // Saves name, phone and email (values in the same order as Fields) to the backend.
+    // Username isn't stored on the backend, so it only changes on this page.
+    void Save(string[] values, System.Action onSaved)
+    {
+        if (Session.UserID == null) { onSaved(); return; }
+
+        var changes = new EmployeeRecord { Name = values[0], Contact = values[1], Email = values[2] };
+        StartCoroutine(EmployeeAPI.Put(Session.UserID.Value, changes,
+            employee => onSaved(),
+            error => UIManager.Instance.ShowError("Could not save your information.")));
     }
 
     void EditOrSave()
@@ -41,13 +62,15 @@ public class EmployeeInfoScreen : UIScreen
             return;
         }
 
-        // TODO: save the changes with the backend.
         var previous = savedValues;
-        SetEditing(false);
-        UIManager.Instance.ShowSuccess("Information successfully changed.", undo: () =>
+        Save(Fields.Select(f => Root.FieldText(f)).ToArray(), () =>
         {
-            // TODO: also undo the change in the backend.
-            for (int i = 0; i < Fields.Length; i++) Root.SetField(Fields[i], previous[i]);
+            SetEditing(false);
+            UIManager.Instance.ShowSuccess("Information successfully changed.", undo: () =>
+                Save(previous, () =>
+                {
+                    for (int i = 0; i < Fields.Length; i++) Root.SetField(Fields[i], previous[i]);
+                }));
         });
     }
 

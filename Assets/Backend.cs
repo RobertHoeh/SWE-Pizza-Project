@@ -9,7 +9,7 @@ using UnityEngine.Networking;
 
 public class Backend : MonoBehaviour
 {
-    [SerializeField] string backendURL;
+    [SerializeField] string backendURL = "http://localhost:8000";
 
     static string BackendURL;
 
@@ -22,6 +22,22 @@ public class Backend : MonoBehaviour
         OrderAPI.sectionURL = $"{backendURL}/order";
         AccountAPI.sectionURL = backendURL;
         MenuAPI.sectionURL = $"{backendURL}/menu";
+    }
+
+    // On startup, check the backend can be reached by asking for the menu.
+    private void Start()
+    {
+        StartCoroutine(MenuAPI.GetAll(
+            menu =>
+            {
+                Debug.Log($"Connected to the backend at {backendURL}");
+                if (UIManager.Instance != null) UIManager.Instance.ShowSuccess("Connected to the server");
+            },
+            error =>
+            {
+                Debug.LogWarning($"Could not connect to the backend at {backendURL}: {error}");
+                if (UIManager.Instance != null) UIManager.Instance.ShowError("Could not connect to the server");
+            }));
     }
 
     // Fields left null aren't sent, so partial updates only change what was filled in.

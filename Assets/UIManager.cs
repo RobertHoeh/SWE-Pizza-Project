@@ -108,6 +108,9 @@ public class UIManager : MonoBehaviour
 
     // ---- toast (red error / green success banner) ----
 
+    // Every toast hides itself after this long.
+    const long ToastMilliseconds = 5000;
+
     public void ShowError(string message) => ShowToast("<b>Error</b>: " + message, false, null);
 
     // undo: when given, an "Undo" button is shown and calls it.
@@ -126,7 +129,7 @@ public class UIManager : MonoBehaviour
         toast.parent.parent.BringToFront();
 
         toastTimer?.Pause();
-        toastTimer = toast.schedule.Execute(HideToast).StartingIn(4000);
+        toastTimer = toast.schedule.Execute(HideToast).StartingIn(ToastMilliseconds);
     }
 
     public void HideToast()

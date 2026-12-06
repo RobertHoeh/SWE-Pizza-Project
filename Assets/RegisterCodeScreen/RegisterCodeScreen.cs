@@ -23,13 +23,17 @@ public class RegisterCodeScreen : UIScreen
             return;
         }
 
-        // TODO: check the code with the backend.
-        if (code.Length != 7)
-        {
-            ShowCardError("You have entered an incorrect code. Try again or contact manager for help");
-            return;
-        }
-
-        UIManager.Instance.Show(ScreenID.REGISTER);
+        StartCoroutine(AccountAPI.ValidateCode(new ValidateInfo { SingupCode = code },
+            response =>
+            {
+                Code = code;
+                UIManager.Instance.Show(ScreenID.REGISTER);
+            },
+            error => ShowCardError(error != null && error.Contains("400")
+                ? "You have entered an incorrect code. Try again or contact manager for help"
+                : "Could not reach the server. Please try again.")));
     }
+
+    // The code that was accepted, sent again with the registration form.
+    public static string Code { get; private set; }
 }

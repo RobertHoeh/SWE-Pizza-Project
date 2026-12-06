@@ -122,13 +122,13 @@ public class LoginInfo
 
 public class SignupInfo
 {
-    public string SignupCode;
-    public EmployeeRecord Employee;
+    [JsonProperty("code")] public string SignupCode;
+    [JsonProperty("employee")] public EmployeeRecord Employee;
 }
 
 public class ValidateInfo
 {
-    public string SingupCode;
+    [JsonProperty("code")] public string SingupCode;
 }
 
 [System.Serializable]

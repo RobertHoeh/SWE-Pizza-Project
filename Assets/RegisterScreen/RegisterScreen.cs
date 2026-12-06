@@ -42,12 +42,31 @@ public class RegisterScreen : UIScreen
             return;
         }
 
-        // TODO: create the account with the backend.
-        HideCardError();
-        UIManager.Instance.Modal<SuccessPopup>().Open(
-            "REGISTER SUCCESS!",
-            "Congratulations, your account has been successfully created. You may now sign in to your account.",
-            "Go to Sign In",
-            () => UIManager.Instance.Show(ScreenID.LOGIN));
+        // The backend signs in by email and has no username, so Username isn't sent.
+        var signup = new SignupInfo
+        {
+            SignupCode = RegisterCodeScreen.Code,
+            Employee = new EmployeeRecord
+            {
+                Email = Root.FieldText("EmailField"),
+                Password = Root.FieldText("PasswordField"),
+                Name = Root.FieldText("FullNameField"),
+                Contact = Root.FieldText("PhoneField"),
+            },
+        };
+
+        StartCoroutine(AccountAPI.Signup(signup,
+            employee =>
+            {
+                HideCardError();
+                UIManager.Instance.Modal<SuccessPopup>().Open(
+                    "REGISTER SUCCESS!",
+                    "Congratulations, your account has been successfully created. You may now sign in to your account.",
+                    "Go to Sign In",
+                    () => UIManager.Instance.Show(ScreenID.LOGIN));
+            },
+            error => ShowCardError(error != null && error.Contains("400")
+                ? "Your sign-up code is no longer valid. Go back and enter a new code."
+                : "Could not create your account. Please try again.")));
     }
 }

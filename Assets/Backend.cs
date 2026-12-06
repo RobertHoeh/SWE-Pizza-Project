@@ -197,12 +197,15 @@ public static class AccountAPI
     public static IEnumerator Login(LoginInfo data, Action<EmployeeRecord> onDone, Action<string> onError = null) =>
         Backend.Post($"{sectionURL}/login", data, onDone, onError);
 
-    // TODO: the routes below aren't on the backend yet.
-    public static IEnumerator Signup(SignupInfo data, Action<string> onDone, Action<string> onError = null) =>
+    // Replies with the new employee. The backend answers 400 for a wrong sign-up code.
+    public static IEnumerator Signup(SignupInfo data, Action<EmployeeRecord> onDone, Action<string> onError = null) =>
         Backend.Post($"{sectionURL}/signup", data, onDone, onError);
 
+    // The backend answers 400 for a wrong sign-up code.
     public static IEnumerator ValidateCode(ValidateInfo data, Action<string> onDone, Action<string> onError = null) =>
-        Backend.Post($"{sectionURL}/signup", data, onDone, onError);
+        Backend.Post($"{sectionURL}/validatecode", data, onDone, onError);
+
+    // TODO: the routes below aren't on the backend yet.
 
     public static IEnumerator ResetPassword(LoginInfo data, Action<string> onDone, Action<string> onError = null) =>
     Backend.Post($"{sectionURL}/reset-password", data, onDone, onError);
